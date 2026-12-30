@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoinNest Web — Markets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C5CFF',
+        'on-primary': '#0C0C0C',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'primary-glow': '#947DFF',
+        'surface': '#0B1020',
+        'on-surface': '#EFF0FF',
+        'on-surface-variant': '#A6AAC0',
+        'surface-container-low': '#12182C',
+        'surface-container': '#161B2B',
+        'surface-container-high': '#1E253B',
+        'surface-container-highest': '#2B3041',
+        'outline': '#414658',
+        'outline-variant': '#2B3041',
+        'gain': '#22C55E',
+        'on-gain': '#052E16',
+        'gain-container': '#0F2E1E',
+        'on-gain-container': '#4ADE80',
+        'loss': '#EF4444',
+        'on-loss': '#1C1C1C',
+        'loss-container': '#3B1219',
+        'on-loss-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Desktop Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-low/95 backdrop-blur-xl border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-8">
+          <a href="../web-dashboard/WebDashboard.html" class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary-glow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4 7.5V16.5L12 21L20 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface">CoinNest</span>
+          </a>
+
+          <nav aria-label="Primary web navigation" class="hidden md:flex items-center gap-6">
+            <a href="../web-dashboard/WebDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Dashboard</a>
+            <a href="../web-market/WebMarket.html" aria-current="page" class="font-label text-label-lg text-primary-glow">Markets</a>
+            <a href="../web-trade/WebTrade.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Trade</a>
+            <a href="../web-vaults/WebVaults.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Vaults</a>
+            <a href="../web-wallet/WebWallet.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Wallet</a>
+            <a href="../web-profile/WebProfile.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Profile</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-on-surface tabular-nums">
+            <span>0.0324 BTC</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-primary-glow tabular-nums">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>₹24,500.00</span>
+          </span>
+          <a href="../web-profile/WebProfile.html" aria-label="Account profile" class="w-9 h-9 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center font-headline text-label-lg text-on-primary-container">AS</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-6 py-6 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="font-label text-label-md text-primary-glow">Live INR Market</span>
+          <h1 class="font-headline text-headline-lg text-on-surface">Explore crypto markets</h1>
+        </div>
+
+        <div class="relative w-full sm:w-80">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="market-search-web" type="search" placeholder="Search Bitcoin, Ethereum, SOL..." aria-label="Search markets" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-surface-container/80 border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div role="tablist" aria-label="Market filters" class="inline-flex self-start p-1 rounded-full bg-surface-container-low border border-outline-variant gap-1">
+        <button role="tab" data-filter="all" aria-selected="true" class="mkt-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+        <button role="tab" data-filter="watchlist" aria-selected="false" class="mkt-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">Watchlist</button>
+        <button role="tab" data-filter="gainers" aria-selected="false" class="mkt-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">Gainers</button>
+        <button role="tab" data-filter="losers" aria-selected="false" class="mkt-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">Losers</button>
+      </div>
+
+      <!-- Desktop Market Table -->
+      <div class="rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant text-label-md text-on-surface-variant">
+              <th class="py-3.5 px-5 font-label">Asset</th>
+              <th class="py-3.5 px-4 font-label">Price (INR)</th>
+              <th class="py-3.5 px-4 font-label">24h Change</th>
+              <th class="py-3.5 px-4 font-label">7d Trend</th>
+              <th class="py-3.5 px-4 font-label">24h Volume</th>
+              <th class="py-3.5 px-5 font-label text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="market-rows" class="divide-y divide-outline-variant">
+            <tr data-name="bitcoin btc" data-watchlist="true" data-trend="gain" class="hover:bg-surface-container-high/60 transition-colors">
+              <td class="py-4 px-5">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center font-headline text-title-md text-primary-glow">₿</div>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Bitcoin</div>
+                    <div class="font-label text-label-sm text-on-surface-variant">BTC</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-title text-title-md text-on-surface tabular-nums">₹78,42,150</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-gain-container text-on-gain-container font-label text-label-sm tabular-nums">+3.42%</span></td>
+              <td class="py-4 px-4">
+                <svg viewBox="0 0 80 28" class="w-20 h-7" aria-hidden="true"><path d="M2,22 L16,18 L30,20 L46,12 L62,14 L78,4" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path></svg>
+              </td>
+              <td class="py-4 px-4 font-body text-body-md text-on-surface-variant tabular-nums">₹2.48L Cr</td>
+              <td class="py-4 px-5 text-right">
+                <a href="../web-trade/WebTrade.html" class="inline-flex px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-glow">Trade</a>
+              </td>
+            </tr>
+
+            <tr data-name="ethereum eth" data-watchlist="true" data-trend="gain" class="hover:bg-surface-container-high/60 transition-colors">
+              <td class="py-4 px-5">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center font-headline text-title-md text-primary-glow">Ξ</div>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Ethereum</div>
+                    <div class="font-label text-label-sm text-on-surface-variant">ETH</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-title text-title-md text-on-surface tabular-nums">₹2,87,530</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-gain-container text-on-gain-container font-label text-label-sm tabular-nums">+6.18%</span></td>
+              <td class="py-4 px-4">
+                <svg viewBox="0 0 80 28" class="w-20 h-7" aria-hidden="true"><path d="M2,24 L18,20 L34,15 L50,17 L64,8 L78,4" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path></svg>
+              </td>
+              <td class="py-4 px-4 font-body text-body-md text-on-surface-variant tabular-nums">₹1.12L Cr</td>
+              <td class="py-4 px-5 text-right">
+                <a href="../web-trade/WebTrade.html" class="inline-flex px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-glow">Trade</a>
+              </td>
+            </tr>
+
+            <tr data-name="solana sol" data-watchlist="true" data-trend="gain" class="hover:bg-surface-container-high/60 transition-colors">
+              <td class="py-4 px-5">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-gain-container border border-gain/30 flex items-center justify-center font-headline text-title-md text-on-gain-container">S</div>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Solana</div>
+                    <div class="font-label text-label-sm text-on-surface-variant">SOL</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-title text-title-md text-on-surface tabular-nums">₹16,655</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-gain-container text-on-gain-container font-label text-label-sm tabular-nums">+8.45%</span></td>
+              <td class="py-4 px-4">
+                <svg viewBox="0 0 80 28" class="w-20 h-7" aria-hidden="true"><path d="M2,25 L16,21 L32,14 L48,10 L64,6 L78,2" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path></svg>
+              </td>
+              <td class="py-4 px-4 font-body text-body-md text-on-surface-variant tabular-nums">₹42,800 Cr</td>
+              <td class="py-4 px-5 text-right">
+                <a href="../web-trade/WebTrade.html" class="inline-flex px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-glow">Trade</a>
+              </td>
+            </tr>
+
+            <tr data-name="polygon pol matic" data-watchlist="false" data-trend="loss" class="hover:bg-surface-container-high/60 transition-colors">
+              <td class="py-4 px-5">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-loss-container border border-loss/30 flex items-center justify-center font-headline text-title-md text-on-loss-container">M</div>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Polygon</div>
+                    <div class="font-label text-label-sm text-on-surface-variant">POL</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-title text-title-md text-on-surface tabular-nums">₹49.06</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-loss-container text-on-loss-container font-label text-label-sm tabular-nums">-1.34%</span></td>
+              <td class="py-4 px-4">
+                <svg viewBox="0 0 80 28" class="w-20 h-7" aria-hidden="true"><path d="M2,8 L18,12 L34,10 L50,19 L64,17 L78,24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round"></path></svg>
+              </td>
+              <td class="py-4 px-4 font-body text-body-md text-on-surface-variant tabular-nums">₹3,140 Cr</td>
+              <td class="py-4 px-5 text-right">
+                <a href="../web-trade/WebTrade.html" class="inline-flex px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-glow">Trade</a>
+              </td>
+            </tr>
+
+            <tr data-name="cardano ada" data-watchlist="true" data-trend="gain" class="hover:bg-surface-container-high/60 transition-colors">
+              <td class="py-4 px-5">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center font-headline text-title-md text-primary-glow">A</div>
+                  <div>
+                    <div class="font-title text-title-md text-on-surface">Cardano</div>
+                    <div class="font-label text-label-sm text-on-surface-variant">ADA</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-title text-title-md text-on-surface tabular-nums">₹78.40</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-gain-container text-on-gain-container font-label text-label-sm tabular-nums">+2.15%</span></td>
+              <td class="py-4 px-4">
+                <svg viewBox="0 0 80 28" class="w-20 h-7" aria-hidden="true"><path d="M2,21 L18,17 L34,19 L50,12 L64,13 L78,7" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path></svg>
+              </td>
+              <td class="py-4 px-4 font-body text-body-md text-on-surface-variant tabular-nums">₹6,820 Cr</td>
+              <td class="py-4 px-5 text-right">
+                <a href="../web-trade/WebTrade.html" class="inline-flex px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-glow">Trade</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let mktFilter = 'all';
+    const mktSearch = document.getElementById('market-search-web');
+    const mktRows = Array.from(document.querySelectorAll('#market-rows > tr'));
+
+    function filterTable() {
+      const q = mktSearch.value.trim().toLowerCase();
+      mktRows.forEach(tr => {
+        const matchQ = !q || tr.dataset.name.includes(q);
+        const matchT =
+          mktFilter === 'all' ||
+          (mktFilter === 'watchlist' && tr.dataset.watchlist === 'true') ||
+          (mktFilter === 'gainers' && tr.dataset.trend === 'gain') ||
+          (mktFilter === 'losers' && tr.dataset.trend === 'loss');
+        tr.classList.toggle('hidden', !(matchQ && matchT));
+      });
+    }
+
+    mktSearch.addEventListener('input', filterTable);
+    document.querySelectorAll('.mkt-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mktFilter = btn.dataset.filter;
+        document.querySelectorAll('.mkt-tab').forEach(b => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'mkt-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'mkt-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        });
+        filterTable();
+      });
+    });
+  </script>
+
+
+</body></html>

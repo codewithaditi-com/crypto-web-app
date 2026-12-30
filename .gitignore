@@ -1,0 +1,32 @@
+# Secrets & local runtime configs (NEVER commit real DB/SMTP passwords)
+coinnest/config/config.php
+coinnest/config/config.local.php
+.env
+.env.*
+
+# Local databases & caches
+coinnest/cache/*.json
+coinnest/cache/*.sqlite
+coinnest/cache/*.sqlite-journal
+coinnest/cache/*.sqlite-wal
+coinnest/cache/*.sqlite-shm
+data/*.sqlite
+data/*.sqlite-*
+
+# Private uploaded screenshots & dynamic media (keep .htaccess guards)
+coinnest/uploads/proofs/*
+!coinnest/uploads/proofs/.htaccess
+coinnest/uploads/barcode/*
+!coinnest/uploads/barcode/.htaccess
+uploads/*
+!uploads/.htaccess
+
+# Logs & OS/editor clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+*.pyc

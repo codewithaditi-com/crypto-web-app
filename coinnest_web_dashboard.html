@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoinNest Web — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C5CFF',
+        'on-primary': '#0C0C0C',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'primary-glow': '#947DFF',
+        'surface': '#0B1020',
+        'on-surface': '#EFF0FF',
+        'on-surface-variant': '#A6AAC0',
+        'surface-container-low': '#12182C',
+        'surface-container': '#161B2B',
+        'surface-container-high': '#1E253B',
+        'surface-container-highest': '#2B3041',
+        'outline': '#414658',
+        'outline-variant': '#2B3041',
+        'gain': '#22C55E',
+        'on-gain': '#052E16',
+        'gain-container': '#0F2E1E',
+        'on-gain-container': '#4ADE80',
+        'loss': '#EF4444',
+        'on-loss': '#1C1C1C',
+        'loss-container': '#3B1219',
+        'on-loss-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Desktop Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-low/95 backdrop-blur-xl border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-8">
+          <a href="../web-dashboard/WebDashboard.html" class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary-glow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4 7.5V16.5L12 21L20 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface">CoinNest</span>
+          </a>
+
+          <nav aria-label="Primary web navigation" class="hidden md:flex items-center gap-6">
+            <a href="../web-dashboard/WebDashboard.html" aria-current="page" class="font-label text-label-lg text-primary-glow">Dashboard</a>
+            <a href="../web-market/WebMarket.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Markets</a>
+            <a href="../web-trade/WebTrade.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Trade</a>
+            <a href="../web-vaults/WebVaults.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Vaults</a>
+            <a href="../web-wallet/WebWallet.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Wallet</a>
+            <a href="../web-profile/WebProfile.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Profile</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-on-surface tabular-nums">
+            <span>0.0324 BTC</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-primary-glow tabular-nums">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>₹24,500.00</span>
+          </span>
+          <a href="../web-profile/WebProfile.html" aria-label="Account profile" class="w-9 h-9 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center font-headline text-label-lg text-on-primary-container">AS</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid (Inspired by Reference Layout) -->
+    <main class="max-w-7xl w-full mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Main Column (8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <!-- Top KPI Strip -->
+        <section aria-label="Portfolio metrics" class="p-5 rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Total Portfolio</span>
+            <span class="font-headline text-headline-lg text-gain tabular-nums">₹4,82,450</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">24h P&amp;L</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">+₹22,180</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Available INR</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">₹24,500</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Est. Vault APY</span>
+            <span class="font-headline text-headline-lg text-primary-glow tabular-nums">14.20%</span>
+          </div>
+        </section>
+
+        <!-- Account Value / PNL Interactive Chart Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-6 rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div role="tablist" aria-label="Chart metric" class="inline-flex p-1 rounded-full bg-surface-container-low border border-outline-variant">
+                <button role="tab" data-metric="value" aria-selected="true" class="metric-tab px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">Account Value</button>
+                <button role="tab" data-metric="pnl" aria-selected="false" class="metric-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">PNL</button>
+              </div>
+              <span class="hidden sm:inline-block font-label text-label-sm text-on-surface-variant ml-2">BTC: 52% • ETH: 28% • SOL: 13% • Other: 7%</span>
+            </div>
+
+            <div role="tablist" aria-label="Timeframe" class="inline-flex p-1 rounded-full bg-surface-container-low border border-outline-variant">
+              <button role="tab" aria-selected="false" class="px-3 py-1 rounded-full text-on-surface-variant font-label text-label-sm">1D</button>
+              <button role="tab" aria-selected="false" class="px-3 py-1 rounded-full text-on-surface-variant font-label text-label-sm">1W</button>
+              <button role="tab" aria-selected="true" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">1M</button>
+              <button role="tab" aria-selected="false" class="px-3 py-1 rounded-full text-on-surface-variant font-label text-label-sm">All</button>
+            </div>
+          </header>
+
+          <!-- Chart Area -->
+          <div class="w-full">
+            <svg viewBox="0 0 680 220" class="w-full h-56 overflow-visible" role="img" aria-label="Portfolio account value chart">
+              <defs>
+                <linearGradient id="dashArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.28"></stop>
+                  <stop offset="100%" stop-color="#7C5CFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="44" x2="680" y2="44" stroke="#2B3041" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="0" y1="104" x2="680" y2="104" stroke="#2B3041" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="0" y1="164" x2="680" y2="164" stroke="#2B3041" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="0" y1="118" x2="680" y2="118" stroke="#7C5CFF" stroke-dasharray="3 3" stroke-width="1"></line>
+
+              <path id="dash-area" d="M0,185 L50,170 L100,175 L150,145 L200,152 L250,118 L300,126 L350,86 L400,52 L450,74 L500,64 L550,92 L600,72 L640,48 L680,32 L680,220 L0,220 Z" fill="url(#dashArea)"></path>
+              <path id="dash-line" d="M0,185 L50,170 L100,175 L150,145 L200,152 L250,118 L300,126 L350,86 L400,52 L450,74 L500,64 L550,92 L600,72 L640,48 L680,32" fill="none" stroke="#947DFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="250" cy="118" r="5" fill="#EFF0FF" stroke="#7C5CFF" stroke-width="2.5"></circle>
+              <circle cx="680" cy="32" r="5" fill="#22C55E" stroke="#0B1020" stroke-width="2"></circle>
+            </svg>
+            <div class="flex justify-between text-label-sm text-on-surface-variant pt-2 tabular-nums">
+              <span>Dec 01</span>
+              <span>Dec 08</span>
+              <span>Dec 15</span>
+              <span>Dec 22</span>
+              <span>Dec 29</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bottom 3-Card Row: Featured Holdings & Strategies -->
+        <section aria-labelledby="top-assets-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="top-assets-heading" class="font-headline text-headline-md text-on-surface">Top portfolio assets</h2>
+            <a href="../web-market/WebMarket.html" class="font-label text-label-md text-primary-glow hover:underline">View all markets</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+            <!-- BTC Card -->
+            <article class="p-4 rounded-xl bg-surface-container/80 border border-outline-variant flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center font-headline text-title-md text-primary-glow">₿</div>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Bitcoin</h3>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">0.0324 BTC</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-gain tabular-nums">+3.42%</span>
+              </div>
+              <div class="flex items-end justify-between">
+                <span class="font-headline text-headline-md text-gain tabular-nums">₹2,54,085</span>
+                <svg viewBox="0 0 64 24" class="w-16 h-6" aria-hidden="true">
+                  <path d="M2,20 L16,16 L28,18 L42,10 L52,12 L62,4" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="../web-trade/WebTrade.html" class="py-2 rounded-full bg-surface-container-high border border-outline-variant text-center font-label text-label-md text-on-surface hover:bg-surface-container-highest">Sell</a>
+                <a href="../web-trade/WebTrade.html" class="py-2 rounded-full bg-primary text-center font-label text-label-md text-on-primary">Buy</a>
+              </div>
+            </article>
+
+            <!-- ETH Card -->
+            <article class="p-4 rounded-xl bg-surface-container/80 border border-outline-variant flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center font-headline text-title-md text-primary-glow">Ξ</div>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Ethereum</h3>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">0.462 ETH</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-gain tabular-nums">+6.18%</span>
+              </div>
+              <div class="flex items-end justify-between">
+                <span class="font-headline text-headline-md text-gain tabular-nums">₹1,32,840</span>
+                <svg viewBox="0 0 64 24" class="w-16 h-6" aria-hidden="true">
+                  <path d="M2,21 L16,18 L30,12 L44,14 L54,6 L62,4" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="../web-trade/WebTrade.html" class="py-2 rounded-full bg-surface-container-high border border-outline-variant text-center font-label text-label-md text-on-surface hover:bg-surface-container-highest">Sell</a>
+                <a href="../web-trade/WebTrade.html" class="py-2 rounded-full bg-primary text-center font-label text-label-md text-on-primary">Buy</a>
+              </div>
+            </article>
+
+            <!-- SOL Card -->
+            <article class="p-4 rounded-xl bg-surface-container/80 border border-outline-variant flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-full bg-gain-container border border-gain/30 flex items-center justify-center font-headline text-title-md text-on-gain-container">S</div>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Solana</h3>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">3.85 SOL</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-gain tabular-nums">+8.45%</span>
+              </div>
+              <div class="flex items-end justify-between">
+                <span class="font-headline text-headline-md text-gain tabular-nums">₹64,125</span>
+                <svg viewBox="0 0 64 24" class="w-16 h-6" aria-hidden="true">
+                  <path d="M2,22 L14,18 L28,12 L42,9 L54,5 L62,2" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="../web-trade/WebTrade.html" class="py-2 rounded-full bg-surface-container-high border border-outline-variant text-center font-label text-label-md text-on-surface hover:bg-surface-container-highest">Sell</a>
+                <a href="../web-trade/WebTrade.html" class="py-2 rounded-full bg-primary text-center font-label text-label-md text-on-primary">Buy</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Action Sidebar (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-5 rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant flex flex-col gap-gutter-lg">
+          <div role="tablist" aria-label="Quick order mode" class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <button role="tab" aria-selected="true" class="py-2 rounded-full bg-primary text-on-primary font-label text-label-md">BUY</button>
+            <button role="tab" aria-selected="false" class="py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">SELL</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 py-2 border-b border-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Available INR</span>
+              <span class="font-title text-title-lg text-on-surface tabular-nums">₹24,500.00</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">All-time Earned</span>
+              <span class="font-title text-title-lg text-gain tabular-nums">+₹64,920.50</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="quick-inr" class="font-label text-label-md text-on-surface-variant">Amount (INR)</label>
+            <div class="relative">
+              <input id="quick-inr" type="number" value="10000" class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+              <button type="button" onclick="document.getElementById(&#39;quick-inr&#39;).value=24500" class="absolute right-3 top-1/2 -translate-y-1/2 font-label text-label-sm text-gain">MAX</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs text-body-md">
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">Platform fee (0.1%)</span>
+              <span class="text-on-surface tabular-nums">₹10.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">You will receive</span>
+              <span class="text-gain tabular-nums">0.001275 BTC</span>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_8px_24px_-4px_rgba(124,92,255,0.45)] hover:bg-primary-glow transition-colors">
+            <span data-design-text-token="label-lg">Buy Bitcoin now</span>
+          </button>
+        </article>
+
+        <!-- Account Security Summary -->
+        <article class="p-5 rounded-xl bg-surface-container/80 border border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-on-surface">Vault &amp; Security</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-gain-container text-on-gain-container font-label text-label-sm">2FA Active</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Your CoinNest holdings are protected with hardware-backed custody and instant INR UPI settlement.
+          </p>
+          <a href="../web-vaults/WebVaults.html" class="font-label text-label-md text-primary-glow hover:underline">Explore yield vaults →</a>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+
+</body></html>
